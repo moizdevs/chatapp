@@ -38,7 +38,7 @@ export const signup = async (req,res) => {
             token,
             message: "Account created successfully",
             success: true,
-            newUser
+            newUser: { ...newUser.toObject(), password: undefined }
         });
     }catch(err){
         res.status(500).json({ 
@@ -81,7 +81,7 @@ export const login = async (req,res) => {
             token,
             message: "Login successful",
             success: true,
-            user
+            user: { ...user.toObject(), password: undefined }
         });
     }catch(err){
         res.status(500).json({ 
@@ -141,7 +141,7 @@ export const updateProfile = async (req,res) => {
         res.status(200).json({
             message: "Profile updated successfully",
             success: true,
-            user: updatedUser,
+            user: { ...updatedUser.toObject(), password: undefined },
         })
     } catch (error) {
         res.status(500).json({

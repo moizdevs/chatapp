@@ -1,5 +1,6 @@
-import { userSocketMap } from "../index.js";
+import { io, userSocketMap } from "../index.js";
 import { Message } from "../models/message.model.js";
+import { User } from "../models/user.model.js";
 import cloudinary from "../utils/cloudinary.js";
 
 // All users get
@@ -28,7 +29,7 @@ export const getAllUsers = async (req, res) => {
             success: true
         })      
     }catch(err){
-        res.Message(500).json({
+        res.status(500).json({
             message: err.message,
             success: false
         });
@@ -56,7 +57,7 @@ export const getMessages = async (req, res) => {
             success: true
         })
     }catch(err){
-        res.Message(500).json({
+        res.status(500).json({
             message: err.message,
             success: false
         });
@@ -82,7 +83,7 @@ export const sendMessage = async (req, res) => {
     try {
         const {text, image} = req.body;
         const senderId = req.user._id;
-        const receiverId= req.params;
+        const receiverId = req.params.id;
 
         let imageUrl;
         if(image){
