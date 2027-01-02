@@ -34,7 +34,7 @@ io.use((socket, next) => {
 // Socket.io connection handler
 io.on("connection", (socket) => {
     const userId = socket.data.userId;
-    console.log(`Socket connected: ${socket.id}`);
+
     console.log(`userId from socket ${userId}`);
     if(userId) userSocketMap[userId] = socket.id;
 
